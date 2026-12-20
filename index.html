@@ -2356,26 +2356,56 @@
     display: none !important;
   }
 </style>
+<style>
+  body:not(.owner-unlocked) #admin-tab,
+  body:not(.owner-unlocked) [data-admin-only],
+  body:not(.owner-unlocked) .default-pin-hint,
+  body:not(.owner-unlocked) [onclick*="admin"],
+  body:not(.owner-unlocked) [data-tab="admin"] {
+    display: none !important;
+  }
+</style>
 <script>
   (function () {
     const KEY = "rs_owner_ok";
-    const PIN = "0719"; // Ungal private PIN
-    let taps = 0, timer = null;
-    const sync = () => document.body.classList.toggle("owner-unlocked", localStorage.getItem(KEY) === "1");
+    const PIN = "0719; // 0719
+    let lastTap = 0;
+
+    const sync = () => {
+      const ok = localStorage.getItem(KEY) === "1";
+      document.body.classList.toggle("owner-unlocked", ok);
+      if (!ok) {
+        document.querySelectorAll("button, a, div, span").forEach((el) => {
+          const t = (el.innerText || "").trim();
+          if (t === "Admin" || t === "● Admin" || t.includes("Default Admin PIN")) {
+            const target = el.closest("button, a, [role='tab']") || el;
+            if (!target.closest("#owner-studio-card")) {
+              target.style.setProperty("display", "none", "important");
+            }
+          }
+        });
+      }
+    };
+
     sync();
-    const logo = document.querySelector("header img, header") || document.body;
-    logo.addEventListener("click", () => {
-      taps++;
-      clearTimeout(timer);
-      timer = setTimeout(() => (taps = 0), 2500);
-      if (taps >= 5) {
-        taps = 0;
+
+    document.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now - lastTap < 350) {
+        lastTap = 0;
         const p = prompt("Enter Owner PIN:");
-        if (p && p.trim() === PIN) { localStorage.setItem(KEY, "1"); sync(); alert("Unlocked!"); }
-        else if (p !== null) alert("Wrong PIN");
+        if (p && p.trim() === PIN) {
+          localStorage.setItem(KEY, "1");
+          location.reload();
+        } else if (p !== null) {
+          alert("Wrong PIN");
+        }
+      } else {
+        lastTap = now;
       }
     });
   })();
-</script>
+          </script>
+  
 </body>
 </html>
