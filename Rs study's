@@ -1,0 +1,2354 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="RS Study's - Tamil Nadu State Board Samacheer Kalvi Classes 10, 11, 12 Study Materials, Daily Tasks, Exam Timetable, Portions, Holidays & Student Improvement Tracker" />
+  <title id="doc-title">RS Study's (TN 10, 11, 12)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --brand-primary: #0f766e;
+      --brand-dark: #115e59;
+      --brand-light: #f0fdfa;
+      --brand-border: #99f6e4;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+      padding-bottom: 5.75rem;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-card {
+      animation: fadeSlideUp 0.2s ease-out forwards;
+    }
+
+    /* Dynamic Theme Helpers */
+    .bg-theme-header {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-primary) 100%);
+    }
+    .bg-theme-primary {
+      background-color: var(--brand-primary);
+    }
+    .bg-theme-soft {
+      background-color: var(--brand-light);
+    }
+    .text-theme-primary {
+      color: var(--brand-primary);
+    }
+    .border-theme-soft {
+      border-color: var(--brand-border);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+  <!-- Main Mobile App Shell -->
+  <div id="app-shell" class="w-full max-w-lg min-h-screen bg-slate-50 shadow-xl flex flex-col relative">
+
+    <!-- Top Sticky App Header -->
+    <header class="sticky top-0 z-30 bg-theme-header text-white shadow-md rounded-b-2xl px-4 pt-3.5 pb-3 transition-colors duration-300">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Custom App Logo (Image or 2-Letter Monogram) -->
+          <div id="header-logo-box" class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 overflow-hidden">
+            <span id="header-logo-text" class="text-sm font-black tracking-tighter text-amber-300">RS</span>
+            <img id="header-logo-img" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 id="header-app-name" class="text-base font-extrabold tracking-tight leading-tight truncate">RS Study's</h1>
+              <span id="offline-badge" class="hidden text-[10px] font-bold bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded-full shrink-0">Offline</span>
+            </div>
+            <p id="header-app-tagline" class="text-[11px] text-white/85 font-medium truncate">TN State Board • 10, 11, 12</p>
+          </div>
+        </div>
+
+        <!-- Install PWA + Admin Status Pill -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-install-pwa" onclick="triggerPwaInstall()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-2.5 py-1.5 rounded-xl shadow transition flex items-center gap-1">
+            <span>⬇️ Install</span>
+          </button>
+          <button onclick="switchTab('admin')" id="header-admin-pill" class="bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-2.5 py-1.5 rounded-xl transition flex items-center gap-1.5">
+            <span id="admin-status-dot" class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span id="header-admin-text">Admin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Global Class & Medium Filter Bar -->
+      <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-col gap-2">
+        <div class="grid grid-cols-3 gap-1.5 bg-black/20 p-1 rounded-xl">
+          <button onclick="setSelectedClass('10')" data-class="10" class="class-btn py-1.5 text-xs font-bold rounded-lg transition text-center">
+            Class 10 (SSLC)
+          </button>
+          <button onclick="setSelectedClass('11')" data-class="11" class="class-btn py-1.5 text-xs font-bold rounded-lg transition text-center">
+            Class 11 (+1)
+          </button>
+          <button onclick="setSelectedClass('12')" data-class="12" class="class-btn py-1.5 text-xs font-bold rounded-lg transition text-center">
+            Class 12 (+2)
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-1.5">
+          <span class="text-[11px] text-white/80 font-medium pl-1">Medium:</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setSelectedMedium('All')" data-medium="All" class="medium-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition">
+              All
+            </button>
+            <button onclick="setSelectedMedium('Tamil Medium')" data-medium="Tamil Medium" class="medium-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition">
+              தமிழ் வழி (TM)
+            </button>
+            <button onclick="setSelectedMedium('English Medium')" data-medium="English Medium" class="medium-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition">
+              English (EM)
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Main Dynamic Content Viewport -->
+    <main id="main-content" class="flex-1 px-4 pt-3.5 pb-6 space-y-3.5">
+
+      <!-- Customizable Live Notice Marquee / Announcement Card -->
+      <div id="home-announcement-bar" class="bg-amber-50 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-start gap-2.5 shadow-sm">
+        <span class="text-base shrink-0">📢</span>
+        <p id="home-announcement-text" class="text-xs font-semibold text-amber-950 leading-relaxed">
+          Welcome to RS Study's! Download Samacheer guides, complete daily tasks & upload your answer sheets for review.
+        </p>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: STUDY MATERIALS                                    -->
+      <!-- ========================================================= -->
+      <section id="tab-materials" class="tab-section space-y-3.5">
+        <div class="bg-theme-soft border border-theme-soft rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-theme-primary">Samacheer Kalvi Hub</span>
+            <h2 class="text-sm font-extrabold text-slate-800 mt-0.5" id="materials-heading">Class 10 Study Materials</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Guides, Uploaded PDFs, Handwritten Notes & One-Marks</p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-theme-primary text-white flex flex-col items-center justify-center shrink-0 shadow-sm">
+            <span id="materials-count-badge" class="text-base font-extrabold leading-none">0</span>
+            <span class="text-[9px] uppercase font-semibold mt-0.5">Files</span>
+          </div>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input id="material-search" type="text" oninput="renderMaterials()" placeholder="Search chapter, guide, one-marks, PTA..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600 shadow-sm" />
+        </div>
+
+        <!-- Subject Filter Chips -->
+        <div id="subject-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Materials Cards -->
+        <div id="materials-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: DAILY TASKS                                        -->
+      <!-- ========================================================= -->
+      <section id="tab-tasks" class="tab-section hidden space-y-3.5">
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Daily Practice & Homework</span>
+              <h2 class="text-base font-extrabold text-slate-800 mt-0.5" id="tasks-heading">Class 10 Daily Tasks</h2>
+            </div>
+            <div class="text-right">
+              <span id="tasks-progress-text" class="text-sm font-extrabold text-theme-primary">0/0</span>
+              <p class="text-[10px] text-slate-500 font-medium">Completed</p>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+            <div id="tasks-progress-bar" class="h-full bg-theme-primary rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="setTaskFilter('all')" data-tfilter="all" class="task-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">All Tasks</button>
+          <button onclick="setTaskFilter('pending')" data-tfilter="pending" class="task-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Pending</button>
+          <button onclick="setTaskFilter('done')" data-tfilter="done" class="task-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Completed</button>
+        </div>
+
+        <div id="tasks-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: EXAM TIMETABLE, PORTIONS & HOLIDAYS                -->
+      <!-- ========================================================= -->
+      <section id="tab-schedule" class="tab-section hidden space-y-3.5">
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-200/80 p-1 rounded-2xl">
+          <button onclick="setScheduleSubTab('exams')" data-subtab="exams" class="sched-subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+            <span>📅 Timetable</span>
+          </button>
+          <button onclick="setScheduleSubTab('portions')" data-subtab="portions" class="sched-subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+            <span>📖 Portions</span>
+          </button>
+          <button onclick="setScheduleSubTab('holidays')" data-subtab="holidays" class="sched-subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1">
+            <span>🎉 Holidays</span>
+          </button>
+        </div>
+
+        <div id="subtab-exams" class="space-y-3">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="text-lg">⏰</span>
+            <div>
+              <h3 class="text-xs font-bold text-amber-900">Exam Timing & Instructions</h3>
+              <p class="text-[11px] text-amber-800 mt-0.5">Forenoon Session: 10:00 AM – 01:15 PM (10 mins question paper reading + 5 mins verification).</p>
+            </div>
+          </div>
+          <div id="exams-list" class="space-y-2.5"></div>
+        </div>
+
+        <div id="subtab-portions" class="hidden space-y-3">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="text-lg">🎯</span>
+            <div>
+              <h3 class="text-xs font-bold text-indigo-900">Upcoming Exam Portions</h3>
+              <p class="text-[11px] text-indigo-800 mt-0.5">Chapter-wise syllabus coverage updated by RS Study's Admin.</p>
+            </div>
+          </div>
+          <div id="portions-list" class="space-y-2.5"></div>
+        </div>
+
+        <div id="subtab-holidays" class="hidden space-y-3">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-start gap-2.5">
+            <span class="text-lg">🏫</span>
+            <div>
+              <h3 class="text-xs font-bold text-emerald-900">Tamil Nadu School Holidays & Notices</h3>
+              <p class="text-[11px] text-emerald-800 mt-0.5">Government holidays, festival holidays & revision leave updates.</p>
+            </div>
+          </div>
+          <div id="holidays-list" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: STUDENT IMPROVEMENT TASK UPLOAD                    -->
+      <!-- ========================================================= -->
+      <section id="tab-upload" class="tab-section hidden space-y-4">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-theme-soft text-theme-primary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-800">Upload Improvement Task</h2>
+              <p class="text-[11px] text-slate-500">Submit completed homework, test sheet or handwriting photo</p>
+            </div>
+          </div>
+
+          <form id="student-upload-form" onsubmit="handleStudentUpload(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Student Name *</label>
+                <input id="up-student-name" type="text" required placeholder="e.g., Kavya S." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Class *</label>
+                <select id="up-student-class" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                  <option value="10">Class 10 (SSLC)</option>
+                  <option value="11">Class 11 (+1)</option>
+                  <option value="12">Class 12 (+2)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Subject & Task Title *</label>
+              <input id="up-task-title" type="text" required placeholder="e.g., Maths Ex 3.2 Full Solutions / Physics 1-Marks" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Self-Improvement Notes / Score</label>
+              <textarea id="up-notes" rows="2" placeholder="Write what you practiced, doubts, or self-test marks..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Attach Notebook Photo / Document</label>
+              <label class="flex flex-col items-center justify-center w-full py-3 px-3 border-2 border-dashed border-slate-300 hover:border-teal-600 rounded-xl bg-slate-50 cursor-pointer transition">
+                <span class="text-xs font-semibold text-theme-primary">📷 Tap to Capture Photo or Choose File</span>
+                <span class="text-[10px] text-slate-400 mt-0.5">JPG, PNG, PDF (Images auto-compressed)</span>
+                <input id="up-file-input" type="file" accept="image/*,.pdf,.doc,.docx" onchange="previewUploadFile(event)" class="hidden" />
+              </label>
+
+              <div id="upload-preview-box" class="hidden mt-2 p-2.5 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                  <img id="upload-preview-img" src="" alt="Preview" class="hidden w-12 h-12 rounded-lg object-cover border border-slate-300 shrink-0" />
+                  <div id="upload-preview-doc" class="hidden w-10 h-10 rounded-lg bg-theme-primary text-white flex items-center justify-center text-xs font-bold shrink-0">DOC</div>
+                  <div class="truncate">
+                    <p id="upload-preview-name" class="text-xs font-bold text-slate-800 truncate">file.jpg</p>
+                    <p id="upload-preview-size" class="text-[10px] text-slate-500">Ready</p>
+                  </div>
+                </div>
+                <button type="button" onclick="clearUploadAttachment()" class="text-xs font-bold text-rose-600 px-2 py-1 rounded-lg hover:bg-rose-50">Remove</button>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-theme-primary hover:opacity-95 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center gap-1.5">
+              <span>Submit Improvement Task</span>
+              <span>✓</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Submitted Tasks & Teacher Remarks</h3>
+            <span id="submissions-count" class="text-[11px] font-bold text-theme-primary bg-theme-soft px-2 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="student-submissions-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: ZERO-CODE CLICK & UPLOAD ADMIN STUDIO              -->
+      <!-- ========================================================= -->
+      <section id="tab-admin" class="tab-section hidden space-y-4">
+
+        <!-- LOCKED VIEW -->
+        <div id="admin-login-view" class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+          <div class="text-center space-y-1.5">
+            <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 mx-auto flex items-center justify-center shadow">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h2 class="text-base font-extrabold text-slate-900">RS Study's Owner Studio</h2>
+            <p class="text-xs text-slate-500">Zero-code control: Tap to customize app look, upload files, edit timetables & grade students.</p>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-center">
+            <p class="text-[11px] font-semibold text-amber-900">Default Admin PIN: <span id="demo-pin-hint" class="font-mono font-extrabold bg-amber-200/80 px-2 py-0.5 rounded text-slate-900">1234</span></p>
+            <p class="text-[10px] text-amber-700 mt-0.5">Change your PIN anytime inside App & Look.</p>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Enter Admin PIN</label>
+              <input id="admin-pin-input" type="password" inputmode="numeric" required placeholder="Enter PIN (e.g. 1234)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold tracking-widest text-center focus:outline-none focus:ring-2 focus:ring-slate-900" />
+            </div>
+            <button type="submit" class="w-full py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow transition">
+              Unlock Click & Upload Studio
+            </button>
+          </form>
+        </div>
+
+        <!-- UNLOCKED ADMIN STUDIO -->
+        <div id="admin-dashboard-view" class="hidden space-y-4">
+          <!-- Studio Header -->
+          <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between shadow">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Zero-Code Studio Active</span>
+              <h2 class="text-sm font-extrabold">Tap to Edit or Upload Anything</h2>
+            </div>
+            <button onclick="handleAdminLogout()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl transition">
+              Lock
+            </button>
+          </div>
+
+          <!-- 5 Studio Sub-Tabs -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setAdminSection('app-look')" data-asec="app-look" class="admin-sec-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">🎨 App & Look</button>
+            <button onclick="setAdminSection('add-material')" data-asec="add-material" class="admin-sec-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">📚 Materials</button>
+            <button onclick="setAdminSection('add-task')" data-asec="add-task" class="admin-sec-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">✅ Tasks</button>
+            <button onclick="setAdminSection('add-schedule')" data-asec="add-schedule" class="admin-sec-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">📅 Exams & Holidays</button>
+            <button onclick="setAdminSection('review-uploads')" data-asec="review-uploads" class="admin-sec-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition">⭐ Submissions & Backup</button>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- STUDIO 1: APP & LOOK (ZERO-CODE BRANDING & PIN)         -->
+          <!-- ======================================================= -->
+          <div id="asec-app-look" class="admin-subsection bg-white border border-slate-200 rounded-2xl p-4 space-y-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-theme-primary">Customize App Name, Logo & Theme</h3>
+              <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">No Code</span>
+            </div>
+
+            <form onsubmit="saveAppBranding(event)" class="space-y-3">
+              <div class="grid grid-cols-3 gap-2">
+                <div class="col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">App Title *</label>
+                  <input id="brand-app-name" type="text" required value="RS Study's" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">2-Letter Badge</label>
+                  <input id="brand-monogram" type="text" maxlength="3" value="RS" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-center uppercase" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Subtitle / Tagline</label>
+                <input id="brand-tagline" type="text" value="TN State Board • 10, 11, 12" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Home Announcement Notice Banner</label>
+                <textarea id="brand-announcement" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+              </div>
+
+              <!-- Upload Custom App Logo from Phone Gallery -->
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                <label class="block text-[11px] font-bold text-slate-700">Custom App Logo (Optional - Upload from Phone)</label>
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-theme-header text-amber-300 flex items-center justify-center font-black text-sm overflow-hidden shrink-0 border border-slate-300">
+                    <span id="brand-logo-preview-text">RS</span>
+                    <img id="brand-logo-preview-img" src="" alt="Logo Preview" class="hidden w-full h-full object-cover" />
+                  </div>
+                  <div class="flex-1 flex flex-wrap gap-1.5">
+                    <label class="px-3 py-1.5 bg-slate-900 text-white text-[11px] font-bold rounded-lg cursor-pointer">
+                      📷 Upload Logo
+                      <input type="file" accept="image/*" onchange="handleBrandLogoUpload(event)" class="hidden" />
+                    </label>
+                    <button type="button" onclick="clearBrandLogo()" class="px-2.5 py-1.5 bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold rounded-lg">
+                      Use Letters
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Theme Color Presets + Custom Picker -->
+              <div class="space-y-2">
+                <label class="block text-[11px] font-bold text-slate-700">Tap to Pick App Theme Color</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="selectThemeColor('#0f766e')" class="w-8 h-8 rounded-full bg-[#0f766e] border-2 border-white shadow ring-1 ring-slate-300" title="Teal"></button>
+                  <button type="button" onclick="selectThemeColor('#4338ca')" class="w-8 h-8 rounded-full bg-[#4338ca] border-2 border-white shadow ring-1 ring-slate-300" title="Indigo"></button>
+                  <button type="button" onclick="selectThemeColor('#059669')" class="w-8 h-8 rounded-full bg-[#059669] border-2 border-white shadow ring-1 ring-slate-300" title="Emerald"></button>
+                  <button type="button" onclick="selectThemeColor('#be123c')" class="w-8 h-8 rounded-full bg-[#be123c] border-2 border-white shadow ring-1 ring-slate-300" title="Crimson"></button>
+                  <button type="button" onclick="selectThemeColor('#1d4ed8')" class="w-8 h-8 rounded-full bg-[#1d4ed8] border-2 border-white shadow ring-1 ring-slate-300" title="Royal Blue"></button>
+                  <button type="button" onclick="selectThemeColor('#c2410c')" class="w-8 h-8 rounded-full bg-[#c2410c] border-2 border-white shadow ring-1 ring-slate-300" title="Saffron"></button>
+                  <button type="button" onclick="selectThemeColor('#7e22ce')" class="w-8 h-8 rounded-full bg-[#7e22ce] border-2 border-white shadow ring-1 ring-slate-300" title="Purple"></button>
+                  <label class="flex items-center gap-1 px-2.5 py-1 bg-slate-100 border border-slate-300 rounded-xl text-[11px] font-bold cursor-pointer">
+                    <span>Custom:</span>
+                    <input id="brand-color-picker" type="color" value="#0f766e" onchange="selectThemeColor(this.value)" class="w-6 h-6 border-0 bg-transparent cursor-pointer" />
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full py-2.5 bg-theme-primary text-white font-bold text-xs rounded-xl shadow transition">
+                Save App Look & Branding
+              </button>
+            </form>
+
+            <!-- 1-Tap PIN Change -->
+            <div class="pt-3 border-t border-slate-100">
+              <h4 class="text-[11px] font-extrabold uppercase text-slate-600 mb-2">Change Admin PIN</h4>
+              <form onsubmit="adminChangePin(event)" class="flex gap-2">
+                <input id="new-admin-pin" type="text" minlength="4" maxlength="12" required placeholder="New PIN (min 4 chars)" class="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold" />
+                <button type="submit" class="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl">Update PIN</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- STUDIO 2: MATERIALS (CLICK-TO-EDIT & FILE UPLOAD)       -->
+          <!-- ======================================================= -->
+          <div id="asec-add-material" class="admin-subsection hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 id="mat-form-heading" class="text-xs font-extrabold uppercase tracking-wider text-theme-primary">Add Study Material (Upload or Link)</h3>
+              <button type="button" id="btn-cancel-edit-mat" onclick="cancelEditMaterial()" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Cancel Edit</button>
+            </div>
+
+            <form onsubmit="adminSaveMaterial(event)" class="space-y-2.5">
+              <input type="hidden" id="adm-mat-edit-id" value="" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Class</label>
+                  <select id="adm-mat-class" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Medium</label>
+                  <select id="adm-mat-medium" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="English Medium">English Medium</option>
+                    <option value="Tamil Medium">Tamil Medium</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Subject</label>
+                  <select id="adm-mat-subject" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="Tamil">Tamil (தமிழ்)</option>
+                    <option value="English">English</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="Social Science">Social Science</option>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Biology">Biology</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Accountancy">Accountancy</option>
+                    <option value="Economics">Economics</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Material Type</label>
+                  <select id="adm-mat-type" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="Full Guide PDF">Full Guide PDF</option>
+                    <option value="Handwritten Notes">Handwritten Notes</option>
+                    <option value="One-Marks Bank">One-Marks Bank</option>
+                    <option value="PTA / Govt Model Paper">PTA / Govt Model Paper</option>
+                    <option value="Formula & Mindmap">Formula & Mindmap</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Material Title *</label>
+                <input id="adm-mat-title" type="text" required placeholder="e.g., 12th Physics Vol 1 Important 5-Marks" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+              </div>
+
+              <!-- 3-Way Source Switcher: Direct File Upload / Link / Written Notes -->
+              <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+                <span class="block text-[11px] font-extrabold text-slate-700">Choose How to Attach Study Content:</span>
+
+                <!-- Option A: Direct Phone File Upload -->
+                <div>
+                  <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 bg-white border-2 border-dashed border-slate-300 hover:border-teal-600 rounded-xl cursor-pointer transition">
+                    <span class="text-xs font-bold text-theme-primary">📎 Upload PDF, Photo or Note File from Phone</span>
+                    <input id="adm-mat-file" type="file" accept="image/*,.pdf,.txt,.doc,.docx" onchange="handleAdminMaterialFileSelect(event)" class="hidden" />
+                  </label>
+                  <div id="adm-mat-file-badge" class="hidden mt-1.5 px-2.5 py-1.5 bg-emerald-50 border border-emerald-200 rounded-lg flex items-center justify-between">
+                    <span id="adm-mat-file-name" class="text-[11px] font-bold text-emerald-900 truncate">Attached file</span>
+                    <button type="button" onclick="clearAdminMaterialFile()" class="text-[11px] font-bold text-rose-600 ml-2">Remove</button>
+                  </div>
+                </div>
+
+                <!-- Option B: External Link -->
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">OR Paste Google Drive / YouTube Link</label>
+                  <input id="adm-mat-url" type="url" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs" />
+                </div>
+
+                <!-- Option C: Direct Offline Study Notes -->
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 uppercase mb-1">OR Type Offline Study Notes / Important Questions</label>
+                  <textarea id="adm-mat-notes" rows="2" placeholder="Paste important 2-mark/5-mark questions or key formulas directly..." class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs"></textarea>
+                </div>
+              </div>
+
+              <button id="btn-save-mat" type="submit" class="w-full py-2.5 bg-theme-primary text-white font-bold text-xs rounded-xl shadow transition">
+                Publish Study Material
+              </button>
+            </form>
+
+            <!-- Existing Materials with 1-Tap Edit & Delete -->
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="text-[11px] font-bold text-slate-500 uppercase">Tap 'Edit' to Modify Any Material</h4>
+                <span id="adm-mat-total" class="text-[10px] font-bold text-slate-500">0 items</span>
+              </div>
+              <div id="admin-materials-manage-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- STUDIO 3: TASKS (CLICK-TO-EDIT)                         -->
+          <!-- ======================================================= -->
+          <div id="asec-add-task" class="admin-subsection hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 id="task-form-heading" class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">Assign Daily Study Task</h3>
+              <button type="button" id="btn-cancel-edit-task" onclick="cancelEditTask()" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Cancel Edit</button>
+            </div>
+
+            <form onsubmit="adminSaveTask(event)" class="space-y-2.5">
+              <input type="hidden" id="adm-task-edit-id" value="" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Class</label>
+                  <select id="adm-task-class" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Subject *</label>
+                  <input id="adm-task-subject" type="text" required placeholder="e.g., Mathematics" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Due Date *</label>
+                  <input id="adm-task-due" type="date" required class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Medium</label>
+                  <select id="adm-task-medium" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="All">Both TM & EM</option>
+                    <option value="Tamil Medium">Tamil Medium</option>
+                    <option value="English Medium">English Medium</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Task Instructions *</label>
+                <textarea id="adm-task-desc" rows="2" required placeholder="e.g., Solve Chapter 2 Exercise 2.5 (Sums 1 to 10) and upload photo." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+              </div>
+
+              <button id="btn-save-task" type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow transition">
+                Assign Task to Students
+              </button>
+            </form>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <h4 class="text-[11px] font-bold text-slate-500 uppercase">Tap 'Edit' to Modify Any Task</h4>
+              <div id="admin-tasks-manage-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- STUDIO 4: EXAMS, PORTIONS & HOLIDAYS (EDIT + CSV)       -->
+          <!-- ======================================================= -->
+          <div id="asec-add-schedule" class="admin-subsection hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 id="sched-form-heading" class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Add Exam / Portion / Holiday</h3>
+              <button type="button" id="btn-cancel-edit-sched" onclick="cancelEditSchedule()" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Cancel Edit</button>
+            </div>
+
+            <form onsubmit="adminSaveScheduleItem(event)" class="space-y-2.5">
+              <input type="hidden" id="adm-sched-edit-id" value="" />
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Category</label>
+                  <select id="adm-sched-type" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="exam">Exam Timetable</option>
+                    <option value="portion">Exam Portion</option>
+                    <option value="holiday">TN School Holiday</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Target Class</label>
+                  <select id="adm-sched-class" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold">
+                    <option value="All">All Classes (10, 11, 12)</option>
+                    <option value="10">Class 10</option>
+                    <option value="11">Class 11</option>
+                    <option value="12">Class 12</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Date</label>
+                  <input id="adm-sched-date" type="date" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">Subject / Tag *</label>
+                  <input id="adm-sched-title" type="text" required placeholder="e.g., Half-Yearly Maths / Pongal" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Details / Syllabus / Note *</label>
+                <textarea id="adm-sched-detail" rows="2" required placeholder="e.g., Units 1 to 5 Full Book-Back + Creative Questions" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"></textarea>
+              </div>
+
+              <button id="btn-save-sched" type="submit" class="w-full py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow transition">
+                Publish Update
+              </button>
+            </form>
+
+            <!-- 1-Click Bulk CSV Upload for Exam Timetable / Holidays -->
+            <div class="p-3 bg-amber-50/70 border border-amber-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-amber-950">📊 Bulk Upload Timetable / Holidays (CSV)</span>
+                <button type="button" onclick="downloadSampleScheduleCsv()" class="text-[10px] font-bold text-amber-800 underline">Sample CSV</button>
+              </div>
+              <label class="block w-full py-2 px-3 bg-white border border-amber-300 rounded-lg text-center text-[11px] font-bold text-amber-900 cursor-pointer">
+                ⬆️ Tap to Upload .CSV File
+                <input type="file" accept=".csv,text/csv" onchange="importScheduleCsv(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <h4 class="text-[11px] font-bold text-slate-500 uppercase">Tap 'Edit' to Modify Any Schedule / Holiday</h4>
+              <div id="admin-schedule-manage-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- ======================================================= -->
+          <!-- STUDIO 5: REVIEW SUBMISSIONS & FULL APP BACKUP          -->
+          <!-- ======================================================= -->
+          <div id="asec-review-uploads" class="admin-subsection hidden bg-white border border-slate-200 rounded-2xl p-4 space-y-4 shadow-sm">
+            <div class="space-y-2.5">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Student Improvement Uploads</h3>
+              <p class="text-[11px] text-slate-500">Tap photo to inspect, add teacher remarks/marks, or remove.</p>
+              <div id="admin-uploads-review-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Full App Backup & Restore -->
+            <div class="pt-4 border-t border-slate-200 space-y-2.5">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">Backup, Share & Restore RS Study's</h3>
+              <p class="text-[11px] text-slate-500">Download your complete customized app data (.json) to share with students or restore on a new phone.</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="exportDataJson()" class="py-2.5 px-3 bg-theme-soft text-theme-primary border border-theme-soft font-bold text-xs rounded-xl transition">
+                  ⬇️ Export App (.json)
+                </button>
+                <button onclick="copyDataJson()" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs rounded-xl transition">
+                  📋 Copy Backup Code
+                </button>
+              </div>
+              <div>
+                <label class="flex items-center justify-center w-full py-2.5 px-3 bg-slate-900 text-white font-bold text-xs rounded-xl cursor-pointer">
+                  ⬆️ Import / Restore App (.json)
+                  <input type="file" accept=".json,application/json" onchange="importDataJson(event)" class="hidden" />
+                </label>
+              </div>
+              <button onclick="resetDemoData()" class="w-full py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-[11px] rounded-xl transition">
+                Reset All Data to Factory Sample
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Fixed Navigation Bar (5 Tabs) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.06)] px-1.5 py-1.5">
+      <div class="grid grid-cols-5 gap-1">
+        <button onclick="switchTab('materials')" data-tab="materials" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="text-[10px] font-bold leading-none">Materials</span>
+        </button>
+
+        <button onclick="switchTab('tasks')" data-tab="tasks" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition relative">
+          <span id="nav-task-badge" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500"></span>
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span class="text-[10px] font-bold leading-none">Tasks</span>
+        </button>
+
+        <button onclick="switchTab('schedule')" data-tab="schedule" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span class="text-[10px] font-bold leading-none">Exams</span>
+        </button>
+
+        <button onclick="switchTab('upload')" data-tab="upload" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="text-[10px] font-bold leading-none">Upload</span>
+        </button>
+
+        <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[10px] font-bold leading-none">Admin</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Modal 1: Image Lightbox -->
+  <div id="image-modal" onclick="closeImageModal()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between">
+        <span id="modal-img-title" class="text-xs font-bold truncate">Preview</span>
+        <button onclick="closeImageModal()" class="text-xs font-bold bg-white/15 px-2.5 py-1 rounded-lg">Close</button>
+      </div>
+      <div class="p-3 bg-slate-100 flex items-center justify-center max-h-[75vh] overflow-auto">
+        <img id="modal-img-src" src="" alt="Preview" class="max-w-full h-auto rounded-xl" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: In-App Offline Study Note / File Viewer -->
+  <div id="note-viewer-modal" onclick="closeNoteViewer()" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[82vh]" onclick="event.stopPropagation()">
+      <div class="px-4 py-3 bg-theme-header text-white flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span id="viewer-badge" class="text-[10px] uppercase font-bold text-amber-300">Study Notes</span>
+          <h3 id="viewer-title" class="text-xs font-extrabold truncate">Material Title</h3>
+        </div>
+        <button onclick="closeNoteViewer()" class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg shrink-0">Close</button>
+      </div>
+      <div id="viewer-body" class="p-4 overflow-y-auto text-xs text-slate-800 whitespace-pre-wrap leading-relaxed space-y-3"></div>
+      <div id="viewer-footer" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. DEFAULT STATE & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    const STORAGE_KEY = 'rs_studys_zero_code_v2';
+
+    const DEFAULT_DATA = {
+      pin: '1234',
+      branding: {
+        appName: "RS Study's",
+        monogram: 'RS',
+        tagline: 'TN State Board • 10, 11, 12',
+        announcement: "Welcome to RS Study's! Download Samacheer guides, complete daily tasks & upload your answer sheets for review.",
+        themeColor: '#0f766e',
+        logoDataUrl: ''
+      },
+      materials: [
+        {
+          id: 'm1',
+          classLevel: '10',
+          medium: 'English Medium',
+          subject: 'Mathematics',
+          type: 'Full Guide PDF',
+          title: '10th Maths Samacheer Full Guide & PTA Solutions (Ch 1–8)',
+          url: 'https://tnschools.gov.in/',
+          notes: 'Important 5-Mark Chapters:\n1. Relations & Functions (Ex 1.4, 1.5)\n2. Algebra (Graph & Matrix)\n3. Geometry (Thales & Pythagoras Theorem Proof)\n4. Trigonometry (Heights & Distances)',
+          fileData: '',
+          fileName: ''
+        },
+        {
+          id: 'm2',
+          classLevel: '10',
+          medium: 'Tamil Medium',
+          subject: 'Tamil',
+          type: 'One-Marks Bank',
+          title: '10-ஆம் வகுப்பு தமிழ் இயல் 1 முதல் 9 வரை ஒரு மதிப்பெண் வினாக்கள்',
+          url: 'https://tnschools.gov.in/',
+          notes: 'முக்கிய மனப்பாடப் பகுதிகள்:\n• அன்னை மொழியே\n• இரட்டுற மொழிதல்\n• காசிச் காண்டம்\n• திருக்குறள் (அனைத்து மனப்பாடக் குறள்கள்)',
+          fileData: '',
+          fileName: ''
+        },
+        {
+          id: 'm3',
+          classLevel: '10',
+          medium: 'English Medium',
+          subject: 'Science',
+          type: 'Formula & Mindmap',
+          title: '10th Science Physics Numericals & Chemistry Equations Sheet',
+          url: 'https://tnschools.gov.in/',
+          notes: 'Key Formulas:\n• F = m × a (Newton Second Law)\n• V = I × R (Ohm’s Law)\n• pH = -log10[H+]\n• Lens Formula: 1/f = 1/v - 1/u',
+          fileData: '',
+          fileName: ''
+        },
+        {
+          id: 'm4',
+          classLevel: '11',
+          medium: 'English Medium',
+          subject: 'Physics',
+          type: 'Full Guide PDF',
+          title: '+1 Physics Vol 1 & Vol 2 Book-Back 2, 3, 5 Mark Questions',
+          url: 'https://tnschools.gov.in/',
+          notes: 'Focus on Laws of Motion, Work-Energy Theorem, Rotational Dynamics & Gravitation derivations.',
+          fileData: '',
+          fileName: ''
+        },
+        {
+          id: 'm5',
+          classLevel: '12',
+          medium: 'English Medium',
+          subject: 'Mathematics',
+          type: 'PTA / Govt Model Paper',
+          title: '+2 Maths Public Exam Repeated 5-Marks & Creative Questions',
+          url: 'https://tnschools.gov.in/',
+          notes: 'Chapters 1 to 6 Vol-1:\n• Matrix Inversion & Cramer’s Rule\n• Complex Numbers De Moivre’s Theorem\n• Vector Cross Product Applications',
+          fileData: '',
+          fileName: ''
+        },
+        {
+          id: 'm6',
+          classLevel: '12',
+          medium: 'Tamil Medium',
+          subject: 'Chemistry',
+          type: 'One-Marks Bank',
+          title: '+2 வேதியியல் முக்கிய கரிம வேதியியல் வினைகள் (Name Reactions)',
+          url: 'https://tnschools.gov.in/',
+          notes: 'முக்கிய வினைகள்: கோல்பே வினை, ரீமர்-டீமன் வினை, ஆல்டால் குறுக்க வினை, கன்னிசாரோ வினை.',
+          fileData: '',
+          fileName: ''
+        }
+      ],
+      tasks: [
+        {
+          id: 't1',
+          classLevel: '10',
+          medium: 'All',
+          subject: 'Mathematics',
+          dueDate: '2026-12-24',
+          description: 'Solve Exercise 3.16 Quadratic Graphs (Sums 1 to 4) neatly on graph sheet and upload photo.',
+          completed: false
+        },
+        {
+          id: 't2',
+          classLevel: '10',
+          medium: 'All',
+          subject: 'Science',
+          dueDate: '2026-12-26',
+          description: 'Draw and label Human Brain & Nephron diagrams twice in your practice notebook.',
+          completed: true
+        },
+        {
+          id: 't3',
+          classLevel: '11',
+          medium: 'All',
+          subject: 'Physics',
+          dueDate: '2026-12-25',
+          description: 'Write and practice Escape Speed and Orbital Velocity derivations without seeing.',
+          completed: false
+        },
+        {
+          id: 't4',
+          classLevel: '12',
+          medium: 'All',
+          subject: 'Chemistry',
+          dueDate: '2026-12-25',
+          description: 'Complete Unit 11 & 12 Organic Naming Reactions chart and upload photo for review.',
+          completed: false
+        }
+      ],
+      schedules: [
+        {
+          id: 's1',
+          type: 'exam',
+          classLevel: '10',
+          date: '2027-01-06',
+          title: 'First Revision Exam – Tamil',
+          detail: 'Paper I & II Combined Pattern (100 Marks) • 10:00 AM to 01:15 PM'
+        },
+        {
+          id: 's2',
+          type: 'exam',
+          classLevel: '10',
+          date: '2027-01-08',
+          title: 'First Revision Exam – English',
+          detail: 'Full Portion Prose, Poem, Supplementary & Grammar (100 Marks)'
+        },
+        {
+          id: 's3',
+          type: 'exam',
+          classLevel: '12',
+          date: '2027-01-06',
+          title: '+2 First Revision – Physics / Economics',
+          detail: '70 Marks Theory + Practical Record Submission'
+        },
+        {
+          id: 's4',
+          type: 'portion',
+          classLevel: '10',
+          date: '2027-01-05',
+          title: 'Mathematics Revision Portion',
+          detail: 'Chapters 1, 2, 3, 4 & 5 Full Book-Back + PTA Questions 1 to 6'
+        },
+        {
+          id: 's5',
+          type: 'portion',
+          classLevel: '12',
+          date: '2027-01-05',
+          title: 'Physics Revision Portion',
+          detail: 'Volume 1 (Units 1 to 5) & Volume 2 (Units 6 & 7) Complete'
+        },
+        {
+          id: 's6',
+          type: 'holiday',
+          classLevel: 'All',
+          date: '2027-01-14',
+          title: 'Thai Pongal & Mattu Pongal Holidays',
+          detail: 'Tamil Nadu Government Festival Holidays (Jan 14 – Jan 17). Revise daily 2 hours!'
+        },
+        {
+          id: 's7',
+          type: 'holiday',
+          classLevel: 'All',
+          date: '2027-01-26',
+          title: 'Republic Day Holiday',
+          detail: 'School holiday on account of Republic Day.'
+        }
+      ],
+      submissions: [
+        {
+          id: 'sub1',
+          studentName: 'Praveen K.',
+          classLevel: '10',
+          taskTitle: 'Maths Graph Ex 3.16 Practice',
+          notes: 'Completed 4 graphs with neat scale and parabola curve.',
+          submittedAt: '2026-12-19 06:15 PM',
+          attachmentType: '',
+          attachmentName: '',
+          attachmentData: '',
+          remark: 'Excellent neatness & accurate parabola points! Keep it up (10/10).'
+        }
+      ]
+    };
+
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+          ...parsed,
+          branding: { ...DEFAULT_DATA.branding, ...(parsed.branding || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    let appData = loadAppData();
+    let currentTab = 'materials';
+    let selectedClass = '10';
+    let selectedMedium = 'All';
+    let selectedSubject = 'All';
+    let taskFilter = 'all';
+    let scheduleSubTab = 'exams';
+    let isAdminUnlocked = false;
+    let activeAdminSection = 'app-look';
+
+    // Temporary attachment states
+    let pendingStudentAttachment = { type: '', name: '', data: '' };
+    let pendingAdminMaterialFile = { data: '', name: '' };
+
+    function saveAppData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        return true;
+      } catch (e) {
+        showToast('Storage almost full! Try uploading smaller images or using Google Drive links.', 'error');
+        return false;
+      }
+    }
+
+    /* =====================================================================
+       2. DYNAMIC BRANDING, COLOR THEME & PWA MANIFEST
+       ===================================================================== */
+    function darkenHex(hex, amount = 22) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return '#115e59';
+      const num = parseInt(clean, 16);
+      const r = Math.max(0, (num >> 16) - amount);
+      const g = Math.max(0, ((num >> 8) & 0x00ff) - amount);
+      const b = Math.max(0, (num & 0x0000ff) - amount);
+      return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return `rgba(15, 118, 110, ${alpha})`;
+      const num = parseInt(clean, 16);
+      return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+    }
+
+    function applyBrandingAndTheme() {
+      const b = appData.branding;
+      const primary = b.themeColor || '#0f766e';
+      const dark = darkenHex(primary, 24);
+
+      document.documentElement.style.setProperty('--brand-primary', primary);
+      document.documentElement.style.setProperty('--brand-dark', dark);
+      document.documentElement.style.setProperty('--brand-light', hexToRgba(primary, 0.09));
+      document.documentElement.style.setProperty('--brand-border', hexToRgba(primary, 0.28));
+
+      const metaTheme = document.getElementById('meta-theme-color');
+      if (metaTheme) metaTheme.setAttribute('content', primary);
+
+      document.getElementById('doc-title').textContent = `${b.appName} (TN 10, 11, 12)`;
+      document.getElementById('header-app-name').textContent = b.appName;
+      document.getElementById('header-app-tagline').textContent = b.tagline;
+      document.getElementById('header-logo-text').textContent = b.monogram || 'RS';
+
+      const annBar = document.getElementById('home-announcement-bar');
+      const annText = document.getElementById('home-announcement-text');
+      if (b.announcement && b.announcement.trim()) {
+        annBar.classList.remove('hidden');
+        annText.textContent = b.announcement;
+      } else {
+        annBar.classList.add('hidden');
+      }
+
+      const headerImg = document.getElementById('header-logo-img');
+      const headerTxt = document.getElementById('header-logo-text');
+      if (b.logoDataUrl) {
+        headerImg.src = b.logoDataUrl;
+        headerImg.classList.remove('hidden');
+        headerTxt.classList.add('hidden');
+      } else {
+        headerImg.classList.add('hidden');
+        headerTxt.classList.remove('hidden');
+      }
+
+      // Sync Admin App & Look form inputs
+      const nameInput = document.getElementById('brand-app-name');
+      if (nameInput) {
+        nameInput.value = b.appName;
+        document.getElementById('brand-monogram').value = b.monogram || 'RS';
+        document.getElementById('brand-tagline').value = b.tagline;
+        document.getElementById('brand-announcement').value = b.announcement || '';
+        document.getElementById('brand-color-picker').value = primary;
+
+        const prevImg = document.getElementById('brand-logo-preview-img');
+        const prevTxt = document.getElementById('brand-logo-preview-text');
+        prevTxt.textContent = b.monogram || 'RS';
+        if (b.logoDataUrl) {
+          prevImg.src = b.logoDataUrl;
+          prevImg.classList.remove('hidden');
+          prevTxt.classList.add('hidden');
+        } else {
+          prevImg.classList.add('hidden');
+          prevTxt.classList.remove('hidden');
+        }
+      }
+
+      updateDynamicManifest();
+    }
+
+    function updateDynamicManifest() {
+      try {
+        const b = appData.branding;
+        const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${b.themeColor || '#0f766e'}"/><text x="256" y="315" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="220" letter-spacing="-8" fill="#fcd34d">${escapeHtml(b.monogram || 'RS')}</text></svg>`;
+        const iconUrl = b.logoDataUrl || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon));
+
+        const manifest = {
+          name: `${b.appName} - TN State Board Hub`,
+          short_name: b.appName,
+          description: b.tagline,
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#f1f5f9',
+          theme_color: b.themeColor || '#0f766e',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: b.logoDataUrl ? 'image/jpeg' : 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: b.logoDataUrl ? 'image/jpeg' : 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        let link = document.querySelector('link[rel="manifest"]');
+        if (!link) {
+          link = document.createElement('link');
+          link.rel = 'manifest';
+          document.head.appendChild(link);
+        }
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        link.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    }
+
+    function selectThemeColor(hex) {
+      document.getElementById('brand-color-picker').value = hex;
+      appData.branding.themeColor = hex;
+      applyBrandingAndTheme();
+    }
+
+    function handleBrandLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 256, 0.85, (dataUrl) => {
+        appData.branding.logoDataUrl = dataUrl;
+        applyBrandingAndTheme();
+        showToast('Logo preview updated! Tap Save App Look.', 'info');
+      });
+    }
+
+    function clearBrandLogo() {
+      appData.branding.logoDataUrl = '';
+      applyBrandingAndTheme();
+      showToast('Switched back to monogram letters.', 'info');
+    }
+
+    function saveAppBranding(event) {
+      event.preventDefault();
+      appData.branding.appName = document.getElementById('brand-app-name').value.trim() || "RS Study's";
+      appData.branding.monogram = (document.getElementById('brand-monogram').value.trim() || 'RS').toUpperCase();
+      appData.branding.tagline = document.getElementById('brand-tagline').value.trim() || 'TN State Board • 10, 11, 12';
+      appData.branding.announcement = document.getElementById('brand-announcement').value.trim();
+      appData.branding.themeColor = document.getElementById('brand-color-picker').value || '#0f766e';
+
+      if (saveAppData()) {
+        applyBrandingAndTheme();
+        showToast('App Name, Logo & Theme saved!', 'success');
+      }
+    }
+
+    /* =====================================================================
+       3. NAVIGATION, CLASS & MEDIUM FILTERS
+       ===================================================================== */
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.add('hidden'));
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('text-theme-primary', active);
+        btn.classList.toggle('bg-theme-soft', active);
+        btn.classList.toggle('text-slate-500', !active);
+      });
+
+      if (tabId === 'materials') renderMaterials();
+      if (tabId === 'tasks') renderTasks();
+      if (tabId === 'schedule') renderSchedule();
+      if (tabId === 'upload') renderSubmissions();
+      if (tabId === 'admin') renderAdminView();
+    }
+
+    function setSelectedClass(cls) {
+      selectedClass = cls;
+      selectedSubject = 'All';
+      document.querySelectorAll('.class-btn').forEach((btn) => {
+        const active = btn.dataset.class === cls;
+        btn.className = active
+          ? 'class-btn py-1.5 text-xs font-extrabold rounded-lg transition text-center bg-white text-slate-900 shadow-sm'
+          : 'class-btn py-1.5 text-xs font-bold rounded-lg transition text-center text-white/85 hover:bg-white/10';
+      });
+      document.getElementById('up-student-class').value = cls;
+      renderAllCurrentViews();
+    }
+
+    function setSelectedMedium(med) {
+      selectedMedium = med;
+      document.querySelectorAll('.medium-btn').forEach((btn) => {
+        const active = btn.dataset.medium === med;
+        btn.className = active
+          ? 'medium-btn px-2.5 py-1 text-[11px] font-extrabold rounded-lg transition bg-amber-400 text-slate-950 shadow-sm'
+          : 'medium-btn px-2.5 py-1 text-[11px] font-semibold rounded-lg transition bg-white/15 text-white hover:bg-white/25';
+      });
+      renderAllCurrentViews();
+    }
+
+    function renderAllCurrentViews() {
+      renderMaterials();
+      renderTasks();
+      renderSchedule();
+      renderSubmissions();
+      updateTaskNavBadge();
+    }
+
+    /* =====================================================================
+       4. STUDY MATERIALS (VIEW, SEARCH, OFFLINE NOTES & DOWNLOAD)
+       ===================================================================== */
+    function renderMaterials() {
+      const classLabel = selectedClass === '10' ? 'Class 10 (SSLC)' : selectedClass === '11' ? 'Class 11 (+1)' : 'Class 12 (+2)';
+      document.getElementById('materials-heading').textContent = `${classLabel} Study Materials`;
+
+      const classMaterials = appData.materials.filter(
+        (m) => m.classLevel === selectedClass && (selectedMedium === 'All' || m.medium === selectedMedium)
+      );
+
+      // Build dynamic Subject Filter Chips
+      const subjects = ['All', ...new Set(classMaterials.map((m) => m.subject))];
+      if (!subjects.includes(selectedSubject)) selectedSubject = 'All';
+
+      const chipsEl = document.getElementById('subject-chips');
+      chipsEl.innerHTML = subjects
+        .map((subj) => {
+          const active = subj === selectedSubject;
+          return `<button onclick="selectSubjectFilter('${escapeAttr(subj)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+            active
+              ? 'bg-theme-primary text-white shadow-sm'
+              : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+          }">${escapeHtml(subj)}</button>`;
+        })
+        .join('');
+
+      const query = (document.getElementById('material-search').value || '').trim().toLowerCase();
+      const filtered = classMaterials.filter((m) => {
+        const matchSubj = selectedSubject === 'All' || m.subject === selectedSubject;
+        const matchQuery =
+          !query ||
+          m.title.toLowerCase().includes(query) ||
+          m.subject.toLowerCase().includes(query) ||
+          m.type.toLowerCase().includes(query) ||
+          (m.notes && m.notes.toLowerCase().includes(query));
+        return matchSubj && matchQuery;
+      });
+
+      document.getElementById('materials-count-badge').textContent = filtered.length;
+      const listEl = document.getElementById('materials-list');
+
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-1.5">
+            <p class="text-sm font-bold text-slate-700">No study materials found</p>
+            <p class="text-xs text-slate-500">Try switching Medium to "All" or upload new materials from the Admin tab.</p>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((m) => {
+          const hasFile = Boolean(m.fileData);
+          const hasNotes = Boolean(m.notes && m.notes.trim());
+          const hasUrl = Boolean(m.url && m.url.trim());
+
+          return `
+            <div class="animate-card bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-theme-soft text-theme-primary">${escapeHtml(m.subject)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(m.medium)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/70">${escapeHtml(m.type)}</span>
+                </div>
+              </div>
+
+              <h3 class="text-xs font-extrabold text-slate-800 leading-snug">${escapeHtml(m.title)}</h3>
+
+              ${
+                hasNotes
+                  ? `<p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-100 rounded-xl p-2.5 line-clamp-2 whitespace-pre-line">${escapeHtml(m.notes)}</p>`
+                  : ''
+              }
+
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                ${
+                  hasNotes || hasFile
+                    ? `<button onclick="openMaterialViewer('${m.id}')" class="flex-1 py-2 px-3 bg-theme-primary text-white text-xs font-bold rounded-xl shadow-sm transition text-center">
+                        ${hasFile ? '📄 View / Download File' : '📖 Read Study Notes'}
+                      </button>`
+                    : ''
+                }
+                ${
+                  hasUrl
+                    ? `<a href="${escapeAttr(m.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 px-3 ${
+                        hasNotes || hasFile ? 'bg-slate-100 text-slate-800 border border-slate-200' : 'bg-theme-primary text-white shadow-sm'
+                      } text-xs font-bold rounded-xl transition text-center">
+                        🔗 Open Link ↗
+                      </a>`
+                    : ''
+                }
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function selectSubjectFilter(subj) {
+      selectedSubject = subj;
+      renderMaterials();
+    }
+
+    function openMaterialViewer(id) {
+      const mat = appData.materials.find((m) => m.id === id);
+      if (!mat) return;
+
+      document.getElementById('viewer-badge').textContent = `Class ${mat.classLevel} • ${mat.subject} • ${mat.type}`;
+      document.getElementById('viewer-title').textContent = mat.title;
+
+      const bodyEl = document.getElementById('viewer-body');
+      const footerEl = document.getElementById('viewer-footer');
+      bodyEl.innerHTML = '';
+      footerEl.innerHTML = '';
+
+      if (mat.notes && mat.notes.trim()) {
+        const noteBlock = document.createElement('div');
+        noteBlock.className = 'bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-wrap';
+        noteBlock.textContent = mat.notes;
+        bodyEl.appendChild(noteBlock);
+      }
+
+      if (mat.fileData) {
+        if (mat.fileData.startsWith('data:image/')) {
+          const img = document.createElement('img');
+          img.src = mat.fileData;
+          img.className = 'w-full h-auto rounded-xl border border-slate-200';
+          bodyEl.appendChild(img);
+        } else {
+          const info = document.createElement('div');
+          info.className = 'p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-900';
+          info.textContent = `Attached Document: ${mat.fileName || 'Study_Material'}`;
+          bodyEl.appendChild(info);
+        }
+
+        const dlBtn = document.createElement('a');
+        dlBtn.href = mat.fileData;
+        dlBtn.download = mat.fileName || `${mat.title.replace(/\s+/g, '_')}`;
+        dlBtn.className = 'px-3.5 py-2 bg-theme-primary text-white text-xs font-bold rounded-xl shadow';
+        dlBtn.textContent = '⬇️ Download File';
+        footerEl.appendChild(dlBtn);
+      }
+
+      if (mat.url) {
+        const extBtn = document.createElement('a');
+        extBtn.href = mat.url;
+        extBtn.target = '_blank';
+        extBtn.rel = 'noopener noreferrer';
+        extBtn.className = 'px-3.5 py-2 bg-slate-900 text-white text-xs font-bold rounded-xl';
+        extBtn.textContent = 'Open Drive Link ↗';
+        footerEl.appendChild(extBtn);
+      }
+
+      document.getElementById('note-viewer-modal').classList.remove('hidden');
+    }
+
+    function closeNoteViewer() {
+      document.getElementById('note-viewer-modal').classList.add('hidden');
+    }
+
+    /* =====================================================================
+       5. DAILY TASKS
+       ===================================================================== */
+    function setTaskFilter(filter) {
+      taskFilter = filter;
+      renderTasks();
+    }
+
+    function updateTaskNavBadge() {
+      const pendingCount = appData.tasks.filter((t) => t.classLevel === selectedClass && !t.completed).length;
+      const badge = document.getElementById('nav-task-badge');
+      badge.classList.toggle('hidden', pendingCount === 0);
+    }
+
+    function renderTasks() {
+      const classLabel = selectedClass === '10' ? 'Class 10' : selectedClass === '11' ? 'Class 11' : 'Class 12';
+      document.getElementById('tasks-heading').textContent = `${classLabel} Daily Tasks`;
+
+      document.querySelectorAll('.task-filter-btn').forEach((btn) => {
+        const active = btn.dataset.tfilter === taskFilter;
+        btn.className = active
+          ? 'task-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-900 text-white shadow-sm'
+          : 'task-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-white text-slate-600 border border-slate-200';
+      });
+
+      const relevant = appData.tasks.filter(
+        (t) => t.classLevel === selectedClass && (selectedMedium === 'All' || t.medium === 'All' || t.medium === selectedMedium)
+      );
+
+      const doneCount = relevant.filter((t) => t.completed).length;
+      const totalCount = relevant.length;
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      document.getElementById('tasks-progress-text').textContent = `${doneCount}/${totalCount}`;
+      document.getElementById('tasks-progress-bar').style.width = `${pct}%`;
+
+      const filtered = relevant.filter((t) => {
+        if (taskFilter === 'pending') return !t.completed;
+        if (taskFilter === 'done') return t.completed;
+        return true;
+      });
+
+      const listEl = document.getElementById('tasks-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center">
+            <p class="text-sm font-bold text-slate-700">No tasks in this view</p>
+            <p class="text-xs text-slate-500 mt-1">Great job or check "All Tasks" above.</p>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((t) => {
+          return `
+            <div class="animate-card bg-white border ${t.completed ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'} rounded-2xl p-3.5 shadow-sm space-y-2.5">
+              <div class="flex items-start gap-3">
+                <button onclick="toggleTaskDone('${t.id}')" class="mt-0.5 w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${
+                  t.completed ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'
+                }">
+                  ${t.completed ? '<span class="text-xs font-black">✓</span>' : ''}
+                </button>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${escapeHtml(t.subject)}</span>
+                    <span class="text-[10px] font-bold text-slate-500">Due: ${escapeHtml(t.dueDate)}</span>
+                  </div>
+                  <p class="text-xs font-semibold mt-1.5 leading-relaxed ${t.completed ? 'line-through text-slate-400' : 'text-slate-800'}">
+                    ${escapeHtml(t.description)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-1 border-t border-slate-100">
+                <button onclick="goToUploadForTask('${escapeAttr(t.subject)}', '${escapeAttr(t.description)}')" class="text-[11px] font-bold text-theme-primary bg-theme-soft px-3 py-1.5 rounded-xl transition">
+                  📷 Upload Proof →
+                </button>
+              </div>
+            </div>`;
+        })
+        .join('');
+    }
+
+    function toggleTaskDone(id) {
+      const task = appData.tasks.find((t) => t.id === id);
+      if (!task) return;
+      task.completed = !task.completed;
+      saveAppData();
+      renderTasks();
+      updateTaskNavBadge();
+    }
+
+    function goToUploadForTask(subject, desc) {
+      document.getElementById('up-student-class').value = selectedClass;
+      document.getElementById('up-task-title').value = `${subject}: ${desc.slice(0, 48)}`;
+      switchTab('upload');
+      showToast('Task pre-filled! Add your name & photo.', 'info');
+    }
+
+    /* =====================================================================
+       6. EXAM TIMETABLE, PORTIONS & HOLIDAYS
+       ===================================================================== */
+    function setScheduleSubTab(sub) {
+      scheduleSubTab = sub;
+      document.querySelectorAll('.sched-subtab-btn').forEach((btn) => {
+        const active = btn.dataset.subtab === sub;
+        btn.className = active
+          ? 'sched-subtab-btn py-2 px-2 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1 bg-white text-slate-900 shadow-sm'
+          : 'sched-subtab-btn py-2 px-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 text-slate-600';
+      });
+
+      ['exams', 'portions', 'holidays'].forEach((name) => {
+        document.getElementById(`subtab-${name}`).classList.toggle('hidden', name !== sub);
+      });
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const items = appData.schedules.filter((s) => s.classLevel === 'All' || s.classLevel === selectedClass);
+
+      const renderList = (type, containerId, badgeColor) => {
+        const filtered = items.filter((s) => s.type === type);
+        const el = document.getElementById(containerId);
+        if (!filtered.length) {
+          el.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-center text-xs font-semibold text-slate-500">No updates posted yet for Class ${selectedClass}.</div>`;
+          return;
+        }
+        el.innerHTML = filtered
+          .map(
+            (s) => `
+            <div class="animate-card bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${badgeColor}">
+                  ${s.classLevel === 'All' ? 'All Classes' : 'Class ' + escapeHtml(s.classLevel)}
+                </span>
+                ${s.date ? `<span class="text-[11px] font-extrabold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-lg">📅 ${escapeHtml(s.date)}</span>` : ''}
+              </div>
+              <h4 class="text-xs font-extrabold text-slate-900">${escapeHtml(s.title)}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(s.detail)}</p>
+            </div>`
+          )
+          .join('');
+      };
+
+      renderList('exam', 'exams-list', 'bg-amber-100 text-amber-900');
+      renderList('portion', 'portions-list', 'bg-indigo-100 text-indigo-800');
+      renderList('holiday', 'holidays-list', 'bg-emerald-100 text-emerald-800');
+    }
+
+    /* =====================================================================
+       7. STUDENT IMPROVEMENT UPLOAD & TEACHER REMARKS
+       ===================================================================== */
+    function previewUploadFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const previewBox = document.getElementById('upload-preview-box');
+      const imgEl = document.getElementById('upload-preview-img');
+      const docEl = document.getElementById('upload-preview-doc');
+      document.getElementById('upload-preview-name').textContent = file.name;
+      previewBox.classList.remove('hidden');
+
+      if (file.type.startsWith('image/')) {
+        compressImageFile(file, 900, 0.75, (compressedDataUrl) => {
+          pendingStudentAttachment = { type: 'image', name: file.name, data: compressedDataUrl };
+          imgEl.src = compressedDataUrl;
+          imgEl.classList.remove('hidden');
+          docEl.classList.add('hidden');
+          document.getElementById('upload-preview-size').textContent = 'Compressed & ready';
+        });
+      } else {
+        if (file.size > 1.5 * 1024 * 1024) {
+          showToast('Please select a document under 1.5 MB.', 'error');
+          clearUploadAttachment();
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingStudentAttachment = { type: 'doc', name: file.name, data: reader.result };
+          imgEl.classList.add('hidden');
+          docEl.classList.remove('hidden');
+          document.getElementById('upload-preview-size').textContent = `${Math.round(file.size / 1024)} KB`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearUploadAttachment() {
+      pendingStudentAttachment = { type: '', name: '', data: '' };
+      document.getElementById('up-file-input').value = '';
+      document.getElementById('upload-preview-box').classList.add('hidden');
+    }
+
+    function handleStudentUpload(event) {
+      event.preventDefault();
+      const studentName = document.getElementById('up-student-name').value.trim();
+      const classLevel = document.getElementById('up-student-class').value;
+      const taskTitle = document.getElementById('up-task-title').value.trim();
+      const notes = document.getElementById('up-notes').value.trim();
+
+      const newSub = {
+        id: 'sub_' + Date.now(),
+        studentName,
+        classLevel,
+        taskTitle,
+        notes,
+        submittedAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        attachmentType: pendingStudentAttachment.type,
+        attachmentName: pendingStudentAttachment.name,
+        attachmentData: pendingStudentAttachment.data,
+        remark: ''
+      };
+
+      appData.submissions.unshift(newSub);
+      if (saveAppData()) {
+        document.getElementById('up-task-title').value = '';
+        document.getElementById('up-notes').value = '';
+        clearUploadAttachment();
+        renderSubmissions();
+        showToast('Task uploaded! Your teacher can now review it.', 'success');
+      }
+    }
+
+    function renderSubmissions() {
+      document.getElementById('submissions-count').textContent = appData.submissions.length;
+      const listEl = document.getElementById('student-submissions-list');
+
+      if (!appData.submissions.length) {
+        listEl.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-500">No student uploads yet. Submit your first completed task above!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = appData.submissions
+        .map(
+          (sub) => `
+          <div class="animate-card bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-900">${escapeHtml(sub.studentName)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-theme-soft text-theme-primary">Class ${escapeHtml(sub.classLevel)}</span>
+              </div>
+              <span class="text-[10px] text-slate-400">${escapeHtml(sub.submittedAt)}</span>
+            </div>
+
+            <p class="text-xs font-bold text-slate-800">${escapeHtml(sub.taskTitle)}</p>
+            ${sub.notes ? `<p class="text-[11px] text-slate-600">${escapeHtml(sub.notes)}</p>` : ''}
+
+            ${
+              sub.attachmentType === 'image' && sub.attachmentData
+                ? `<button onclick="openImageModal('${sub.attachmentData}', '${escapeAttr(sub.studentName + ' - ' + sub.taskTitle)}')" class="block w-full overflow-hidden rounded-xl border border-slate-200">
+                    <img src="${sub.attachmentData}" alt="Student Sheet" class="w-full max-h-44 object-cover" />
+                  </button>`
+                : sub.attachmentName
+                ? `<div class="text-[11px] font-semibold text-slate-700 bg-slate-100 px-2.5 py-1.5 rounded-lg">📎 ${escapeHtml(sub.attachmentName)}</div>`
+                : ''
+            }
+
+            ${
+              sub.remark
+                ? `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
+                    <span class="text-[10px] font-extrabold uppercase text-emerald-800">Teacher Remark:</span>
+                    <p class="text-xs font-semibold text-emerald-950 mt-0.5">${escapeHtml(sub.remark)}</p>
+                  </div>`
+                : `<p class="text-[10px] font-semibold text-amber-600">⏳ Awaiting teacher review</p>`
+            }
+          </div>`
+        )
+        .join('');
+    }
+
+    /* =====================================================================
+       8. ZERO-CODE CLICK & UPLOAD ADMIN STUDIO LOGIC
+       ===================================================================== */
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === appData.pin) {
+        isAdminUnlocked = true;
+        document.getElementById('admin-pin-input').value = '';
+        updateAdminHeaderPill();
+        renderAdminView();
+        showToast("RS Study's Owner Studio unlocked!", 'success');
+      } else {
+        showToast('Incorrect Admin PIN. Try 1234 (or your updated PIN).', 'error');
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminUnlocked = false;
+      updateAdminHeaderPill();
+      renderAdminView();
+      showToast('Admin Studio locked.', 'info');
+    }
+
+    function updateAdminHeaderPill() {
+      const dot = document.getElementById('admin-status-dot');
+      const txt = document.getElementById('header-admin-text');
+      if (isAdminUnlocked) {
+        dot.classList.replace('bg-rose-400', 'bg-emerald-400');
+        txt.textContent = 'Unlocked';
+      } else {
+        dot.classList.replace('bg-emerald-400', 'bg-rose-400');
+        txt.textContent = 'Admin';
+      }
+    }
+
+    function setAdminSection(sec) {
+      activeAdminSection = sec;
+      document.querySelectorAll('.admin-sec-btn').forEach((btn) => {
+        const active = btn.dataset.asec === sec;
+        btn.className = active
+          ? 'admin-sec-btn px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition bg-theme-primary text-white shadow-sm'
+          : 'admin-sec-btn px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition bg-white text-slate-700 border border-slate-200';
+      });
+
+      document.querySelectorAll('.admin-subsection').forEach((el) => el.classList.add('hidden'));
+      document.getElementById(`asec-${sec}`).classList.remove('hidden');
+      renderAdminManageLists();
+    }
+
+    function renderAdminView() {
+      document.getElementById('demo-pin-hint').textContent = appData.pin;
+      document.getElementById('admin-login-view').classList.toggle('hidden', isAdminUnlocked);
+      document.getElementById('admin-dashboard-view').classList.toggle('hidden', !isAdminUnlocked);
+      if (isAdminUnlocked) {
+        applyBrandingAndTheme();
+        setAdminSection(activeAdminSection);
+      }
+    }
+
+    /* --- Studio Materials: Upload File + Click-to-Edit --- */
+    function handleAdminMaterialFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (file.type.startsWith('image/')) {
+        compressImageFile(file, 1000, 0.78, (compressedUrl) => {
+          pendingAdminMaterialFile = { data: compressedUrl, name: file.name };
+          document.getElementById('adm-mat-file-name').textContent = `📷 ${file.name} (Ready)`;
+          document.getElementById('adm-mat-file-badge').classList.remove('hidden');
+        });
+      } else {
+        if (file.size > 2 * 1024 * 1024) {
+          showToast('File over 2 MB! For large PDFs, upload to Google Drive & paste link below.', 'error');
+          event.target.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingAdminMaterialFile = { data: reader.result, name: file.name };
+          document.getElementById('adm-mat-file-name').textContent = `📄 ${file.name} (Ready)`;
+          document.getElementById('adm-mat-file-badge').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function clearAdminMaterialFile() {
+      pendingAdminMaterialFile = { data: '', name: '' };
+      document.getElementById('adm-mat-file').value = '';
+      document.getElementById('adm-mat-file-badge').classList.add('hidden');
+    }
+
+    function adminSaveMaterial(event) {
+      event.preventDefault();
+      const editId = document.getElementById('adm-mat-edit-id').value;
+      const urlVal = document.getElementById('adm-mat-url').value.trim();
+      const notesVal = document.getElementById('adm-mat-notes').value.trim();
+
+      if (!pendingAdminMaterialFile.data && !urlVal && !notesVal) {
+        showToast('Please upload a file, paste a link, or write study notes.', 'error');
+        return;
+      }
+
+      const payload = {
+        id: editId || 'm_' + Date.now(),
+        classLevel: document.getElementById('adm-mat-class').value,
+        medium: document.getElementById('adm-mat-medium').value,
+        subject: document.getElementById('adm-mat-subject').value,
+        type: document.getElementById('adm-mat-type').value,
+        title: document.getElementById('adm-mat-title').value.trim(),
+        url: urlVal,
+        notes: notesVal,
+        fileData: pendingAdminMaterialFile.data,
+        fileName: pendingAdminMaterialFile.name
+      };
+
+      if (editId) {
+        const idx = appData.materials.findIndex((m) => m.id === editId);
+        if (idx !== -1) appData.materials[idx] = payload;
+        showToast('Study material updated!', 'success');
+      } else {
+        appData.materials.unshift(payload);
+        showToast('New study material published!', 'success');
+      }
+
+      if (saveAppData()) {
+        cancelEditMaterial();
+        renderAdminManageLists();
+        renderMaterials();
+      }
+    }
+
+    function startEditMaterial(id) {
+      const mat = appData.materials.find((m) => m.id === id);
+      if (!mat) return;
+
+      document.getElementById('adm-mat-edit-id').value = mat.id;
+      document.getElementById('adm-mat-class').value = mat.classLevel;
+      document.getElementById('adm-mat-medium').value = mat.medium;
+      document.getElementById('adm-mat-subject').value = mat.subject;
+      document.getElementById('adm-mat-type').value = mat.type;
+      document.getElementById('adm-mat-title').value = mat.title;
+      document.getElementById('adm-mat-url').value = mat.url || '';
+      document.getElementById('adm-mat-notes').value = mat.notes || '';
+
+      if (mat.fileData) {
+        pendingAdminMaterialFile = { data: mat.fileData, name: mat.fileName || 'Attached File' };
+        document.getElementById('adm-mat-file-name').textContent = `📎 ${pendingAdminMaterialFile.name}`;
+        document.getElementById('adm-mat-file-badge').classList.remove('hidden');
+      } else {
+        clearAdminMaterialFile();
+      }
+
+      document.getElementById('mat-form-heading').textContent = '✏️ Editing Study Material';
+      document.getElementById('btn-save-mat').textContent = 'Save Changes';
+      document.getElementById('btn-cancel-edit-mat').classList.remove('hidden');
+      document.getElementById('asec-add-material').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditMaterial() {
+      document.getElementById('adm-mat-edit-id').value = '';
+      document.getElementById('adm-mat-title').value = '';
+      document.getElementById('adm-mat-url').value = '';
+      document.getElementById('adm-mat-notes').value = '';
+      clearAdminMaterialFile();
+      document.getElementById('mat-form-heading').textContent = 'Add Study Material (Upload or Link)';
+      document.getElementById('btn-save-mat').textContent = 'Publish Study Material';
+      document.getElementById('btn-cancel-edit-mat').classList.add('hidden');
+    }
+
+    function deleteMaterial(id) {
+      appData.materials = appData.materials.filter((m) => m.id !== id);
+      saveAppData();
+      renderAdminManageLists();
+      renderMaterials();
+      showToast('Material removed.', 'info');
+    }
+
+    /* --- Studio Tasks: Click-to-Edit --- */
+    function adminSaveTask(event) {
+      event.preventDefault();
+      const editId = document.getElementById('adm-task-edit-id').value;
+      const existing = editId ? appData.tasks.find((t) => t.id === editId) : null;
+
+      const payload = {
+        id: editId || 't_' + Date.now(),
+        classLevel: document.getElementById('adm-task-class').value,
+        subject: document.getElementById('adm-task-subject').value.trim(),
+        dueDate: document.getElementById('adm-task-due').value,
+        medium: document.getElementById('adm-task-medium').value,
+        description: document.getElementById('adm-task-desc').value.trim(),
+        completed: existing ? existing.completed : false
+      };
+
+      if (editId) {
+        const idx = appData.tasks.findIndex((t) => t.id === editId);
+        if (idx !== -1) appData.tasks[idx] = payload;
+        showToast('Task updated!', 'success');
+      } else {
+        appData.tasks.unshift(payload);
+        showToast('New daily task assigned!', 'success');
+      }
+
+      saveAppData();
+      cancelEditTask();
+      renderAdminManageLists();
+      renderTasks();
+      updateTaskNavBadge();
+    }
+
+    function startEditTask(id) {
+      const t = appData.tasks.find((item) => item.id === id);
+      if (!t) return;
+      document.getElementById('adm-task-edit-id').value = t.id;
+      document.getElementById('adm-task-class').value = t.classLevel;
+      document.getElementById('adm-task-subject').value = t.subject;
+      document.getElementById('adm-task-due').value = t.dueDate;
+      document.getElementById('adm-task-medium').value = t.medium || 'All';
+      document.getElementById('adm-task-desc').value = t.description;
+
+      document.getElementById('task-form-heading').textContent = '✏️ Editing Daily Task';
+      document.getElementById('btn-save-task').textContent = 'Save Task Changes';
+      document.getElementById('btn-cancel-edit-task').classList.remove('hidden');
+      document.getElementById('asec-add-task').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditTask() {
+      document.getElementById('adm-task-edit-id').value = '';
+      document.getElementById('adm-task-subject').value = '';
+      document.getElementById('adm-task-desc').value = '';
+      document.getElementById('task-form-heading').textContent = 'Assign Daily Study Task';
+      document.getElementById('btn-save-task').textContent = 'Assign Task to Students';
+      document.getElementById('btn-cancel-edit-task').classList.add('hidden');
+    }
+
+    function deleteTask(id) {
+      appData.tasks = appData.tasks.filter((t) => t.id !== id);
+      saveAppData();
+      renderAdminManageLists();
+      renderTasks();
+      updateTaskNavBadge();
+      showToast('Task deleted.', 'info');
+    }
+
+    /* --- Studio Exams, Portions & Holidays: Click-to-Edit + CSV Upload --- */
+    function adminSaveScheduleItem(event) {
+      event.preventDefault();
+      const editId = document.getElementById('adm-sched-edit-id').value;
+
+      const payload = {
+        id: editId || 's_' + Date.now(),
+        type: document.getElementById('adm-sched-type').value,
+        classLevel: document.getElementById('adm-sched-class').value,
+        date: document.getElementById('adm-sched-date').value,
+        title: document.getElementById('adm-sched-title').value.trim(),
+        detail: document.getElementById('adm-sched-detail').value.trim()
+      };
+
+      if (editId) {
+        const idx = appData.schedules.findIndex((s) => s.id === editId);
+        if (idx !== -1) appData.schedules[idx] = payload;
+        showToast('Schedule / Holiday updated!', 'success');
+      } else {
+        appData.schedules.unshift(payload);
+        showToast('Published to Exams & Holidays!', 'success');
+      }
+
+      saveAppData();
+      cancelEditSchedule();
+      renderAdminManageLists();
+      renderSchedule();
+    }
+
+    function startEditSchedule(id) {
+      const s = appData.schedules.find((item) => item.id === id);
+      if (!s) return;
+      document.getElementById('adm-sched-edit-id').value = s.id;
+      document.getElementById('adm-sched-type').value = s.type;
+      document.getElementById('adm-sched-class').value = s.classLevel;
+      document.getElementById('adm-sched-date').value = s.date || '';
+      document.getElementById('adm-sched-title').value = s.title;
+      document.getElementById('adm-sched-detail').value = s.detail;
+
+      document.getElementById('sched-form-heading').textContent = '✏️ Editing Schedule / Holiday';
+      document.getElementById('btn-save-sched').textContent = 'Save Changes';
+      document.getElementById('btn-cancel-edit-sched').classList.remove('hidden');
+      document.getElementById('asec-add-schedule').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEditSchedule() {
+      document.getElementById('adm-sched-edit-id').value = '';
+      document.getElementById('adm-sched-title').value = '';
+      document.getElementById('adm-sched-detail').value = '';
+      document.getElementById('sched-form-heading').textContent = 'Add Exam / Portion / Holiday';
+      document.getElementById('btn-save-sched').textContent = 'Publish Update';
+      document.getElementById('btn-cancel-edit-sched').classList.add('hidden');
+    }
+
+    function deleteScheduleItem(id) {
+      appData.schedules = appData.schedules.filter((s) => s.id !== id);
+      saveAppData();
+      renderAdminManageLists();
+      renderSchedule();
+      showToast('Item removed.', 'info');
+    }
+
+    function downloadSampleScheduleCsv() {
+      const csv =
+        'type,classLevel,date,title,detail\n' +
+        'exam,10,2027-02-10,Second Revision - Mathematics,Full Syllabus 100 Marks (10:00 AM - 1:15 PM)\n' +
+        'portion,12,2027-02-08,Chemistry Revision Portion,Units 1 to 14 Complete Book-Back\n' +
+        'holiday,All,2027-02-15,Study Leave,Preparation Holiday before Revision Exam\n';
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rs-studys-schedule-template.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importScheduleCsv(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const lines = reader.result.split(/\r?\n/).filter((l) => l.trim());
+          let added = 0;
+          lines.forEach((line, idx) => {
+            if (idx === 0 && line.toLowerCase().startsWith('type,')) return;
+            const parts = line.split(',');
+            if (parts.length >= 4) {
+              const rawType = (parts[0] || 'exam').trim().toLowerCase();
+              const validType = ['exam', 'portion', 'holiday'].includes(rawType) ? rawType : 'exam';
+              appData.schedules.unshift({
+                id: 's_csv_' + Date.now() + '_' + idx,
+                type: validType,
+                classLevel: (parts[1] || 'All').trim(),
+                date: (parts[2] || '').trim(),
+                title: (parts[3] || 'Update').trim(),
+                detail: parts.slice(4).join(',').trim() || 'Uploaded via CSV'
+              });
+              added++;
+            }
+          });
+          saveAppData();
+          renderAdminManageLists();
+          renderSchedule();
+          showToast(`Imported ${added} items from CSV!`, 'success');
+        } catch (e) {
+          showToast('Could not parse CSV file.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* --- Render Admin Manage Lists with 1-Tap Edit & Delete --- */
+    function renderAdminManageLists() {
+      // 1. Materials list
+      document.getElementById('adm-mat-total').textContent = `${appData.materials.length} items`;
+      document.getElementById('admin-materials-manage-list').innerHTML = appData.materials
+        .map(
+          (m) => `
+          <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-extrabold text-theme-primary">Cl ${escapeHtml(m.classLevel)} • ${escapeHtml(m.subject)}</span>
+                ${m.fileData ? '<span class="text-[9px] font-bold bg-emerald-100 text-emerald-800 px-1.5 rounded">FILE</span>' : ''}
+              </div>
+              <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(m.title)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditMaterial('${m.id}')" class="px-2.5 py-1 bg-amber-100 text-amber-900 text-[11px] font-bold rounded-lg">Edit</button>
+              <button onclick="deleteMaterial('${m.id}')" class="px-2 py-1 bg-rose-100 text-rose-700 text-[11px] font-bold rounded-lg">Del</button>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      // 2. Tasks list
+      document.getElementById('admin-tasks-manage-list').innerHTML = appData.tasks
+        .map(
+          (t) => `
+          <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold text-indigo-700">Cl ${escapeHtml(t.classLevel)} • ${escapeHtml(t.subject)} (${escapeHtml(t.dueDate)})</span>
+              <p class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(t.description)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditTask('${t.id}')" class="px-2.5 py-1 bg-amber-100 text-amber-900 text-[11px] font-bold rounded-lg">Edit</button>
+              <button onclick="deleteTask('${t.id}')" class="px-2 py-1 bg-rose-100 text-rose-700 text-[11px] font-bold rounded-lg">Del</button>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      // 3. Schedule list
+      document.getElementById('admin-schedule-manage-list').innerHTML = appData.schedules
+        .map(
+          (s) => `
+          <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold uppercase text-amber-800">${escapeHtml(s.type)} • Cl ${escapeHtml(s.classLevel)} ${s.date ? '• ' + escapeHtml(s.date) : ''}</span>
+              <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(s.title)}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditSchedule('${s.id}')" class="px-2.5 py-1 bg-amber-100 text-amber-900 text-[11px] font-bold rounded-lg">Edit</button>
+              <button onclick="deleteScheduleItem('${s.id}')" class="px-2 py-1 bg-rose-100 text-rose-700 text-[11px] font-bold rounded-lg">Del</button>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      // 4. Student Submissions Review list
+      const reviewEl = document.getElementById('admin-uploads-review-list');
+      if (!appData.submissions.length) {
+        reviewEl.innerHTML = `<p class="text-xs text-slate-500">No student uploads to review yet.</p>`;
+      } else {
+        reviewEl.innerHTML = appData.submissions
+          .map(
+            (sub) => `
+            <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-900">${escapeHtml(sub.studentName)} (Class ${escapeHtml(sub.classLevel)})</span>
+                <button onclick="deleteSubmission('${sub.id}')" class="text-[10px] font-bold text-rose-600">Delete</button>
+              </div>
+              <p class="text-xs font-bold text-slate-700">${escapeHtml(sub.taskTitle)}</p>
+              ${
+                sub.attachmentType === 'image' && sub.attachmentData
+                  ? `<img onclick="openImageModal('${sub.attachmentData}', '${escapeAttr(sub.studentName)}')" src="${sub.attachmentData}" class="w-full max-h-36 object-cover rounded-lg border border-slate-300 cursor-pointer" />`
+                  : ''
+              }
+              <div class="flex gap-1.5">
+                <input id="rem-input-${sub.id}" type="text" value="${escapeAttr(sub.remark || '')}" placeholder="Write remark / marks (e.g. Good 10/10)" class="flex-1 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs" />
+                <button onclick="saveSubmissionRemark('${sub.id}')" class="px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-lg">Save</button>
+              </div>
+            </div>`
+          )
+          .join('');
+      }
+    }
+
+    function saveSubmissionRemark(id) {
+      const sub = appData.submissions.find((s) => s.id === id);
+      if (!sub) return;
+      sub.remark = document.getElementById(`rem-input-${id}`).value.trim();
+      saveAppData();
+      renderSubmissions();
+      showToast('Teacher remark saved!', 'success');
+    }
+
+    function deleteSubmission(id) {
+      appData.submissions = appData.submissions.filter((s) => s.id !== id);
+      saveAppData();
+      renderAdminManageLists();
+      renderSubmissions();
+      showToast('Submission removed.', 'info');
+    }
+
+    function adminChangePin(event) {
+      event.preventDefault();
+      const newPin = document.getElementById('new-admin-pin').value.trim();
+      if (newPin.length < 4) {
+        showToast('PIN must be at least 4 characters.', 'error');
+        return;
+      }
+      appData.pin = newPin;
+      saveAppData();
+      document.getElementById('new-admin-pin').value = '';
+      document.getElementById('demo-pin-hint').textContent = newPin;
+      showToast('Admin PIN updated!', 'success');
+    }
+
+    /* --- Export / Import JSON & Reset --- */
+    function exportDataJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rs-studys-app-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Full RS Study\'s backup downloaded!', 'success');
+    }
+
+    function copyDataJson() {
+      const ta = document.createElement('textarea');
+      ta.value = JSON.stringify(appData);
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Backup JSON copied to clipboard!', 'success');
+    }
+
+    function importDataJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.materials || !imported.tasks) throw new Error('Invalid format');
+          appData = {
+            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+            ...imported,
+            branding: { ...DEFAULT_DATA.branding, ...(imported.branding || {}) }
+          };
+          saveAppData();
+          applyBrandingAndTheme();
+          renderAllCurrentViews();
+          renderAdminView();
+          showToast('RS Study\'s backup restored successfully!', 'success');
+        } catch (e) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveAppData();
+      applyBrandingAndTheme();
+      renderAllCurrentViews();
+      renderAdminView();
+      showToast('Reset to default TN Samacheer data.', 'info');
+    }
+
+    /* =====================================================================
+       9. UTILITIES (IMAGE COMPRESSION, TOASTS, MODALS, PWA INSTALL)
+       ===================================================================== */
+    function compressImageFile(file, maxDim, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-900 text-white border-emerald-700',
+        error: 'bg-rose-900 text-white border-rose-700',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-lg text-xs font-bold text-center animate-card ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function openImageModal(src, title) {
+      document.getElementById('modal-img-src').src = src;
+      document.getElementById('modal-img-title').textContent = title || 'Preview';
+      document.getElementById('image-modal').classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('image-modal').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btn-install-pwa').classList.remove('hidden');
+    });
+
+    function triggerPwaInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(() => {
+        deferredPrompt = null;
+        document.getElementById('btn-install-pwa').classList.add('hidden');
+      });
+    }
+
+    // Offline indicator
+    function updateOnlineStatus() {
+      document.getElementById('offline-badge').classList.toggle('hidden', navigator.onLine);
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      applyBrandingAndTheme();
+      setSelectedClass('10');
+      setSelectedMedium('All');
+      setScheduleSubTab('exams');
+      switchTab('materials');
+      updateOnlineStatus();
+    });
+  </script>
+</body>
+</html>
+```
